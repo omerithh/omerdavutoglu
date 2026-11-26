@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ömer Davutoğlu — Ağ Mühendisliği &amp; Sunucu Sistemleri Portfolyosu</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tipografi: Instrument Serif, Syne, Plus Jakarta Sans & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome İkonlar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', 'serif'],
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'monospace'],
+                    },
+                    colors: {
+                        moss: {
+                            DEFAULT: '#F2F4EF',
+                            card: '#FFFFFF',
+                            sage: '#E6ECE3',
+                            border: '#C2CEC4'
+                        },
+                        forest: {
+                            DEFAULT: '#0E241B',
+                            chassis: '#143326',
+                            soft: '#284539',
+                            muted: '#526B5F'
+                        },
+                        emeraldNet: {
+                            DEFAULT: '#1B6B4A',
+                            hover: '#145339',
+                            mint: '#34D399',
+                            light: '#DFEEE7'
+                        },
+                        copper: {
+                            DEFAULT: '#C86D2D',
+                            hover: '#AD5A20',
+                            light: '#F7EAE0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Botanik İsviçre Mühendislik Blueprint Dokusu */
+        body {
+            background-color: #F2F4EF;
+            color: #0E241B;
+            background-image:
+                linear-gradient(to right, rgba(14, 36, 27, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 36, 27, 0.05) 1px, transparent 1px),
+                linear-gradient(to right, rgba(27, 107, 74, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(27, 107, 74, 0.025) 1px, transparent 1px);
+            background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+        }
+
+        /* Taktil Orman Yeşili Mühendislik Kartları + 3D Tilt & Zümrüt Spotlight */
+        .forest-card {
+            position: relative;
+            overflow: hidden;
+            background-color: #FFFFFF;
+            border: 1.5px solid #0E241B;
+            box-shadow: 4px 4px 0px #0E241B;
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .forest-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(
+                380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(52, 211, 153, 0.16),
+                rgba(27, 107, 74, 0.06) 45%,
+                transparent 75%
+            );
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .forest-card:hover::before {
+            opacity: 1;
+        }
+
+        .forest-card:hover {
+            border-color: #1B6B4A;
+            box-shadow: 7px 7px 0px #1B6B4A, 0 14px 28px -10px rgba(14, 36, 27, 0.22);
+        }
+
+        .forest-card-static {
+            position: relative;
+            overflow: hidden;
+            background-color: #FFFFFF;
+            border: 1.5px solid #0E241B;
+            box-shadow: 4px 4px 0px #0E241B;
+            transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .forest-card-static:hover {
+            box-shadow: 6px 6px 0px #1B6B4A;
+        }
+
+        /* Kademeli Scroll-Reveal Giriş Animasyonu */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        .reveal-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Teknik Yetenek Çubukları: Dolum & Optik Sinyal Parıltısı */
+        @keyframes optical-pulse {
+            0% { transform: translateX(-120%); }
+            100% { transform: translateX(350%); }
+        }
+
+        .skill-fill {
+            position: relative;
+            overflow: hidden;
+            width: 0% !important;
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .is-visible .skill-fill {
+            width: var(--target-width, 18%) !important;
+        }
+
+        .skill-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.85), transparent);
+            animation: optical-pulse 2.4s infinite ease-in-out;
+        }
+
+        /* =============================================================
+           1U RACKMOUNT GIGABIT SWITCH & RJ45 DİŞİ JAK MİMARİSİ
+        ============================================================== */
+        .rack-chassis {
+            background: linear-gradient(180deg, #17382A 0%, #0E241B 52%, #081610 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 10px 25px -5px rgba(8, 22, 16, 0.55);
+        }
+
+        .rack-ear {
+            background: linear-gradient(180deg, #1F4434 0%, #0E241B 100%);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        /* RJ45 Dişi Soket Dış Çerçevesi */
+        .rj45-port {
+            background: linear-gradient(180deg, #132F23 0%, #0B1E16 100%);
+            border: 1.5px solid #2A4D3E;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 4px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+            user-select: none;
+        }
+
+        .rj45-port:hover {
+            border-color: #C86D2D;
+            transform: translateY(-1px);
+        }
+
+        .rj45-port.active-port {
+            border-color: #34D399;
+            background: linear-gradient(180deg, #183E2E 0%, #0D241B 100%);
+            box-shadow: 0 0 14px rgba(52, 211, 153, 0.2), inset 0 1px 0 rgba(52, 211, 153, 0.25);
+        }
+
+        /* Sürükleme Sırasında Hedef Port Manyetik Vurgusu */
+        .rj45-port.drag-target-hover {
+            border-color: #C86D2D !important;
+            background: linear-gradient(180deg, #2B4F3E 0%, #143326 100%) !important;
+            box-shadow: 0 0 20px rgba(200, 109, 45, 0.65), inset 0 0 10px rgba(52, 211, 153, 0.4) !important;
+            transform: translateY(-3px) scale(1.04) !important;
+        }
+
+        /* RJ45 İçi Metalik Bezel ve T-Kaviti */
+        .rj45-shield {
+            background: linear-gradient(180deg, #7A8F85 0%, #465950 50%, #2C3A33 100%);
+            padding: 2px;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .rj45-cavity {
+            background: radial-gradient(circle at 50% 35%, #07120D 0%, #020705 100%);
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.95);
+        }
+
+        /* 8 Altın T568B Kontakt Pini */
+        .gold-pin {
+            width: 2px;
+            height: 7px;
+            background: linear-gradient(180deg, #B45309 0%, #FBBF24 45%, #FEF08A 80%, #D97706 100%);
+            border-radius: 1px 1px 0 0;
+            box-shadow: 0 0 2px rgba(251, 191, 36, 0.5);
+        }
+
+        /* Link & Activity LED Efektleri */
+        @keyframes act-blink {
+            0%, 100% { opacity: 1; box-shadow: 0 0 7px #F59E0B; }
+            45% { opacity: 0.35; box-shadow: none; }
+            70% { opacity: 1; box-shadow: 0 0 9px #FBBF24; }
+        }
+
+        .rj45-port.active-port .led-link {
+            background-color: #34D399;
+            box-shadow: 0 0 8px #34D399, 0 0 2px #FFFFFF;
+        }
+
+        .rj45-port.active-port .led-act {
+            background-color: #F59E0B;
+            animation: act-blink 1.15s infinite;
+        }
+
+        @keyframes port-snap-pulse {
+            0% { transform: scale(1); }
+            40% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        .port-snapped {
+            animation: port-snap-pulse 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Sürüklenebilir RJ45 Konnektör ve Uplink Çıkışı İmleçleri */
+        #rj45-male-plug {
+            cursor: grab;
+            pointer-events: all;
+            touch-action: none;
+        }
+        #rj45-male-plug:active {
+            cursor: grabbing;
+        }
+        #uplink-port {
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+        #uplink-port:active {
+            cursor: grabbing;
+        }
+
+        /* Topoloji Düğüm Animasyonları */
+        .topo-node {
+            transition: all 0.3s ease;
+        }
+        .topo-node.node-active {
+            border-color: #C86D2D;
+            box-shadow: 5px 5px 0px #C86D2D;
+            transform: translate(-2px, -2px);
+        }
+        .topo-node.node-verified {
+            border-color: #1B6B4A;
+            box-shadow: 5px 5px 0px #1B6B4A;
+        }
+
+        /* Hareketli Veri Paketi */
+        #data-packet {
+            transition: left 0.75s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E6ECE3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #143326;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1B6B4A;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#1B6B4A] selection:text-white">
+
+    <!-- =================================================================
+         1U RACKMOUNT GIGABIT SWITCH & ETHERNET PATCH-PANEL NAVİGASYONU
+    ================================================================== -->
+    <header class="sticky top-0 z-50 rack-chassis text-[#FFFFFF] border-b-2 border-[#1B6B4A]">
+        <div class="max-w-7xl mx-auto px-2 sm:px-4">
+            <div class="flex items-stretch">
+                <!-- Sol 19" Rack Montaj Kulakçığı (Rack Ear) -->
+                <div class="hidden xl:flex flex-col justify-between items-center w-7 py-2.5 mr-2 rounded-l border-r rack-ear shrink-0 select-none">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#07130E] border border-[#526B5F] flex items-center justify-center text-[8px] text-[#8FA89B]">✕</span>
+                    <span class="font-mono text-[8px] tracking-widest text-[#6E8B7D] -rotate-90">1U</span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#07130E] border border-[#526B5F] flex items-center justify-center text-[8px] text-[#8FA89B]">✕</span>
+                </div>
+
+                <!-- Ana Switch Ön Paneli -->
+                <div class="flex-1 min-w-0">
+                    <!-- Üst Donanım Şasi Etiket Şeridi + Paneli Gizle/Aç Kontrolü -->
+                    <div class="flex items-center justify-between py-2 px-1 border-b border-white/10 text-[11px] font-mono gap-2">
+                        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                            <span class="px-2 py-0.5 rounded bg-[#1B6B4A] text-white border border-[#34D399]/50 font-bold tracking-wider shrink-0">
+                                OD-SW24G-POE
+                            </span>
+                            <span class="text-[#34D399] font-semibold hidden sm:inline shrink-0">// BGT-1011</span>
+                            <span class="text-[#A8BFB2] truncate hidden md:inline">ÖMER DAVUTOĞLU — ETHERNET PATCH PANEL</span>
+                            <span class="text-[#D6E0D2] truncate sm:hidden">ÖMER DAVUTOĞLU</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                            <!-- Aktif Port Durum Rozeti -->
+                            <span id="active-port-pill" class="px-2 py-0.5 rounded bg-[#081610] border border-[#34D399]/40 text-[#34D399] text-[10px] font-semibold">
+                                PORT 01 • ANA SAYFA
+                            </span>
+
+                            <!-- Sistem Durum LED'leri -->
+                            <div class="hidden md:flex items-center gap-2.5 text-[10px] text-[#A8BFB2]">
+                                <span class="flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_6px_#34D399]"></span>
+                                    <span>PWR</span>
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
+                                    <span>SYS</span>
+                                </span>
+                                <span class="px-2 py-0.5 rounded bg-[#081610] border border-[#34D399]/25 text-[#34D399]">
+                                    1000BASE-T
+                                </span>
+                            </div>
+
+                            <!-- Masaüstü Paneli Gizle / Aç Düğmesi -->
+                            <button type="button" id="toggle-rack-panel-btn" aria-expanded="true"
+                                class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#143326] hover:bg-[#1B6B4A] border border-[#34D399]/50 hover:border-[#C86D2D] text-[#FFFFFF] text-[10px] font-bold transition cursor-pointer">
+                                <i id="toggle-rack-icon" class="fa-solid fa-chevron-up text-[#34D399]"></i>
+                                <span id="toggle-rack-label">Paneli Gizle</span>
+                            </button>
+
+                            <!-- Mobil Menü Aç/Kapa Düğmesi -->
+                            <button type="button" id="mobile-rack-btn" aria-label="Switch Port Menüsünü Aç/Kapat"
+                                class="lg:hidden px-2.5 py-1 rounded bg-[#143326] border border-[#34D399]/40 text-white hover:border-[#C86D2D] transition">
+                                <i id="rack-menu-icon" class="fa-solid fa-bars"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Masaüstü 1U RJ45 Switch Bank + Özgür Sürükle-Bırak Cat6 Ethernet Kablosu -->
+                    <div class="hidden lg:block relative pt-2.5 pb-4 px-1" id="patch-panel-container">
+                        <!-- Dinamik Cat6 Ethernet Kablosu ve Şeffaf RJ45 Erkek Jak Katmanı -->
+                        <svg id="patch-cable-svg" class="absolute inset-0 w-full h-full pointer-events-none z-30" overflow="visible">
+                            <defs>
+                                <!-- Cat6 Kablo Dış Kılıf Gradyanı -->
+                                <linearGradient id="cat6JacketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#E58947"/>
+                                    <stop offset="45%" stop-color="#C86D2D"/>
+                                    <stop offset="100%" stop-color="#7C3D12"/>
+                                </linearGradient>
+                                <!-- Şeffaf Polikarbonat RJ45 Konnektör Gövdesi -->
+                                <linearGradient id="rj45CrystalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="rgba(226, 240, 234, 0.65)"/>
+                                    <stop offset="50%" stop-color="rgba(255, 255, 255, 0.90)"/>
+                                    <stop offset="100%" stop-color="rgba(180, 205, 195, 0.58)"/>
+                                </linearGradient>
+                                <!-- Bükülme Önleyici Körük (Strain Relief Boot) -->
+                                <linearGradient id="bootGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#1E2924"/>
+                                    <stop offset="50%" stop-color="#374941"/>
+                                    <stop offset="100%" stop-color="#141C18"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Kablo Gölgesi -->
+                            <path id="patch-cable-shadow" d="" fill="none" stroke="rgba(2, 8, 5, 0.75)" stroke-width="9.5" stroke-linecap="round"/>
+                            <!-- Cat6 Kablo Ana Gövdesi -->
+                            <path id="patch-cable-path" d="" fill="none" stroke="url(#cat6JacketGrad)" stroke-width="6.5" stroke-linecap="round"/>
+                            <!-- Kablo Üst Işık Yansıması -->
+                            <path id="patch-cable-highlight" d="" fill="none" stroke="rgba(255, 224, 194, 0.48)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="14 6"/>
+                            <!-- Kablo Üzeri Teknik Baskı Metni -->
+                            <text font-family="IBM Plex Mono, monospace" font-size="6.5" font-weight="700" fill="#231004" letter-spacing="0.6">
+                                <textPath id="patch-cable-label" href="#patch-cable-path" startOffset="22%">CAT6 UTP 24AWG PATCH</textPath>
+                            </text>
+
+                            <!-- Fiziksel Şeffaf Polikarbonat RJ45 Erkek Konnektör (Sürüklenebilir) -->
+                            <g id="rj45-male-plug" transform="translate(0, 0)">
+                                <title>Kabloyu tut ve istediğin porta sürükle</title>
+                                <!-- Görünmez Geniş Tutma Alanı (Kolay Yakalama İçin) -->
+                                <rect x="-18" y="-26" width="36" height="42" rx="6" fill="transparent"/>
+                                <!-- Mandal (Locking Tab) -->
+                                <path d="M -8 -16 L -12 -8 L -8 -8 Z" fill="rgba(220, 242, 232, 0.8)" stroke="#0E241B" stroke-width="0.8"/>
+                                <!-- Şeffaf Polikarbonat Jak Gövdesi -->
+                                <rect x="-9" y="-19" width="18" height="17" rx="2" fill="url(#rj45CrystalGrad)" stroke="#0E241B" stroke-width="1.2"/>
+                                <!-- Jak İçindeki 4 Renkli Bükümlü Bakır Tel Damarı (T568B) -->
+                                <line x1="-5.5" y1="-3" x2="-5.5" y2="-16" stroke="#EA580C" stroke-width="1.6"/>
+                                <line x1="-2" y1="-3" x2="-2" y2="-16" stroke="#FDBA74" stroke-width="1.6"/>
+                                <line x1="2" y1="-3" x2="2" y2="-16" stroke="#16A34A" stroke-width="1.6"/>
+                                <line x1="5.5" y1="-3" x2="5.5" y2="-16" stroke="#86EFAC" stroke-width="1.6"/>
+                                <!-- Jak Ucundaki 8 Altın Pin Şeridi -->
+                                <rect x="-7.5" y="-19" width="15" height="3.2" rx="0.6" fill="#FBBF24" stroke="#92400E" stroke-width="0.5"/>
+                                <!-- Esnek Strain-Relief Körük -->
+                                <path d="M -7 -2 L 7 -2 L 5 8 L -5 8 Z" fill="url(#bootGrad)" stroke="#07110C" stroke-width="1"/>
+                                <line x1="-5.5" y1="1.5" x2="5.5" y2="1.5" stroke="#0B1712" stroke-width="1.1"/>
+                                <line x1="-5" y1="4.5" x2="5" y2="4.5" stroke="#0B1712" stroke-width="1.1"/>
+                            </g>
+                        </svg>
+
+                        <div class="flex items-center justify-between gap-3 relative z-10">
+                            <!-- Sol Konsol & Sürükle-Bırak Kablo Çıkış Modülü -->
+                            <div id="uplink-port" title="Kabloyu buradan veya RJ45 başlığından tutup istediğin porta sürükle"
+                                class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#091912] border border-[#2A4D3E] hover:border-[#C86D2D] transition shrink-0">
+                                <div class="flex flex-col items-center">
+                                    <span class="font-mono text-[8px] text-[#C86D2D] font-bold mb-1">DRAG CABLE</span>
+                                    <div class="w-8 h-6 rounded bg-[#030A07] border border-[#C86D2D]/70 flex flex-col justify-between p-1">
+                                        <div class="w-3 h-1 mx-auto bg-[#C86D2D] rounded-xs"></div>
+                                        <div class="flex justify-between px-0.5">
+                                            <span class="w-0.5 h-1 bg-[#34D399]"></span>
+                                            <span class="w-0.5 h-1 bg-[#34D399]"></span>
+                                            <span class="w-0.5 h-1 bg-[#34D399]"></span>
+                                            <span class="w-0.5 h-1 bg-[#34D399]"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="leading-tight border-l border-white/10 pl-2.5">
+                                    <div class="font-mono text-[9px] text-[#34D399] font-bold">PATCH GUIDE</div>
+                                    <div class="font-mono text-[11px] font-semibold text-white">VLAN 10 TRUNK</div>
+                                    <div class="font-mono text-[9px] text-[#C86D2D] font-semibold">9600 8-N-1 • TUT &amp; TAK</div>
+                                </div>
+                            </div>
+
+                            <!-- 6 Zorunlu Bölüm İçin Gerçekçi RJ45 Dişi Soket Bankı -->
+                            <nav class="grid grid-cols-6 gap-2.5 flex-1 max-w-5xl" aria-label="Switch Port Navigasyonu">
+                                <!-- PORT 01 -->
+                                <a href="#ana-sayfa" data-port="ana-sayfa" data-port-num="01" data-port-label="ANA SAYFA" class="rj45-port active-port group flex flex-col items-center p-2 rounded-lg">
+                                    <div class="w-full flex items-center justify-between font-mono text-[9px] mb-1.5">
+                                        <span class="led-link w-2 h-2 rounded-xs bg-[#173629] border border-black/50" title="Link LED"></span>
+                                        <span class="text-[#A8BFB2] group-hover:text-white font-bold tracking-wider">PORT 01</span>
+                                        <span class="led-act w-2 h-2 rounded-xs bg-[#2B2110] border border-black/50" title="Activity LED"></span>
+                                    </div>
+                                    <div class="rj45-shield w-14 h-9">
+                                        <div class="rj45-cavity w-full h-full rounded-[2px] relative flex flex-col justify-between items-center overflow-hidden">
+                                            <div class="w-5 h-1.5 bg-[#2A3B33] border-b border-x border-[#597065] rounded-b-[2px]"></div>
+                                            <div class="flex items-end justify-center gap-[2.5px] pb-[1px]">
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="font-display font-bold text-[11px] mt-1.5 tracking-tight text-center truncate w-full">Ana Sayfa</span>
+                                </a>
+
+                                <!-- PORT 02 -->
+                                <a href="#hakkimda" data-port="hakkimda" data-port-num="02" data-port-label="HAKKIMDA" class="rj45-port group flex flex-col items-center p-2 rounded-lg">
+                                    <div class="w-full flex items-center justify-between font-mono text-[9px] mb-1.5">
+                                        <span class="led-link w-2 h-2 rounded-xs bg-[#173629] border border-black/50"></span>
+                                        <span class="text-[#A8BFB2] group-hover:text-white font-bold tracking-wider">PORT 02</span>
+                                        <span class="led-act w-2 h-2 rounded-xs bg-[#2B2110] border border-black/50"></span>
+                                    </div>
+                                    <div class="rj45-shield w-14 h-9">
+                                        <div class="rj45-cavity w-full h-full rounded-[2px] relative flex flex-col justify-between items-center overflow-hidden">
+                                            <div class="w-5 h-1.5 bg-[#2A3B33] border-b border-x border-[#597065] rounded-b-[2px]"></div>
+                                            <div class="flex items-end justify-center gap-[2.5px] pb-[1px]">
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="font-display font-bold text-[11px] mt-1.5 tracking-tight text-center truncate w-full">Hakkımda</span>
+                                </a>
+
+                                <!-- PORT 03 -->
+                                <a href="#egitim" data-port="egitim" data-port-num="03" data-port-label="EĞİTİM" class="rj45-port group flex flex-col items-center p-2 rounded-lg">
+                                    <div class="w-full flex items-center justify-between font-mono text-[9px] mb-1.5">
+                                        <span class="led-link w-2 h-2 rounded-xs bg-[#173629] border border-black/50"></span>
+                                        <span class="text-[#A8BFB2] group-hover:text-white font-bold tracking-wider">PORT 03</span>
+                                        <span class="led-act w-2 h-2 rounded-xs bg-[#2B2110] border border-black/50"></span>
+                                    </div>
+                                    <div class="rj45-shield w-14 h-9">
+                                        <div class="rj45-cavity w-full h-full rounded-[2px] relative flex flex-col justify-between items-center overflow-hidden">
+                                            <div class="w-5 h-1.5 bg-[#2A3B33] border-b border-x border-[#597065] rounded-b-[2px]"></div>
+                                            <div class="flex items-end justify-center gap-[2.5px] pb-[1px]">
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="font-display font-bold text-[11px] mt-1.5 tracking-tight text-center truncate w-full">Eğitim</span>
+                                </a>
+
+                                <!-- PORT 04 -->
+                                <a href="#yetenekler" data-port="yetenekler" data-port-num="04" data-port-label="TEKNİK YETENEKLER" class="rj45-port group flex flex-col items-center p-2 rounded-lg">
+                                    <div class="w-full flex items-center justify-between font-mono text-[9px] mb-1.5">
+                                        <span class="led-link w-2 h-2 rounded-xs bg-[#173629] border border-black/50"></span>
+                                        <span class="text-[#A8BFB2] group-hover:text-white font-bold tracking-wider">PORT 04</span>
+                                        <span class="led-act w-2 h-2 rounded-xs bg-[#2B2110] border border-black/50"></span>
+                                    </div>
+                                    <div class="rj45-shield w-14 h-9">
+                                        <div class="rj45-cavity w-full h-full rounded-[2px] relative flex flex-col justify-between items-center overflow-hidden">
+                                            <div class="w-5 h-1.5 bg-[#2A3B33] border-b border-x border-[#597065] rounded-b-[2px]"></div>
+                                            <div class="flex items-end justify-center gap-[2.5px] pb-[1px]">
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="font-display font-bold text-[11px] mt-1.5 tracking-tight text-center truncate w-full">Teknik Yetenekler</span>
+                                </a>
+
+                                <!-- PORT 05 -->
+                                <a href="#projeler" data-port="projeler" data-port-num="05" data-port-label="PROJELERİM" class="rj45-port group flex flex-col items-center p-2 rounded-lg">
+                                    <div class="w-full flex items-center justify-between font-mono text-[9px] mb-1.5">
+                                        <span class="led-link w-2 h-2 rounded-xs bg-[#173629] border border-black/50"></span>
+                                        <span class="text-[#A8BFB2] group-hover:text-white font-bold tracking-wider">PORT 05</span>
+                                        <span class="led-act w-2 h-2 rounded-xs bg-[#2B2110] border border-black/50"></span>
+                                    </div>
+                                    <div class="rj45-shield w-14 h-9">
+                                        <div class="rj45-cavity w-full h-full rounded-[2px] relative flex flex-col justify-between items-center overflow-hidden">
+                                            <div class="w-5 h-1.5 bg-[#2A3B33] border-b border-x border-[#597065] rounded-b-[2px]"></div>
+                                            <div class="flex items-end justify-center gap-[2.5px] pb-[1px]">
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="font-display font-bold text-[11px] mt-1.5 tracking-tight text-center truncate w-full">Projelerim</span>
+                                </a>
+
+                                <!-- PORT 06 -->
+                                <a href="#iletisim" data-port="iletisim" data-port-num="06" data-port-label="İLETİŞİM" class="rj45-port group flex flex-col items-center p-2 rounded-lg">
+                                    <div class="w-full flex items-center justify-between font-mono text-[9px] mb-1.5">
+                                        <span class="led-link w-2 h-2 rounded-xs bg-[#173629] border border-black/50"></span>
+                                        <span class="text-[#A8BFB2] group-hover:text-white font-bold tracking-wider">PORT 06</span>
+                                        <span class="led-act w-2 h-2 rounded-xs bg-[#2B2110] border border-black/50"></span>
+                                    </div>
+                                    <div class="rj45-shield w-14 h-9">
+                                        <div class="rj45-cavity w-full h-full rounded-[2px] relative flex flex-col justify-between items-center overflow-hidden">
+                                            <div class="w-5 h-1.5 bg-[#2A3B33] border-b border-x border-[#597065] rounded-b-[2px]"></div>
+                                            <div class="flex items-end justify-center gap-[2.5px] pb-[1px]">
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                                <span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span><span class="gold-pin"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="font-display font-bold text-[11px] mt-1.5 tracking-tight text-center truncate w-full">İletişim</span>
+                                </a>
+                            </nav>
+
+                            <!-- Sağ SFP+ Fiber Uplink Yuvası -->
+                            <div class="hidden xl:flex flex-col items-center px-2.5 py-2 rounded-lg bg-[#091912] border border-[#2A4D3E] shrink-0">
+                                <span class="font-mono text-[8px] text-[#34D399] font-bold mb-1">SFP+ 10G</span>
+                                <div class="w-8 h-7 rounded bg-[#030A07] border border-[#465950] flex items-center justify-center">
+                                    <div class="w-5 h-3.5 border border-[#34D399]/50 bg-[#0E241B] flex items-center justify-center">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-ping"></span>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-[8px] text-[#8FA89B] mt-1">HTTPS/443</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobil Açılır Switch Port Menüsü -->
+                    <div id="mobile-rack-menu" class="hidden lg:hidden py-3 space-y-1.5 border-t border-[#34D399]/20 font-mono text-xs">
+                        <a href="#ana-sayfa" class="mobile-rack-link flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#143326] hover:bg-[#1B6B4A] text-white">
+                            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#34D399]"></span> [PORT 01] Ana Sayfa</span>
+                            <span class="text-[#34D399]">LINK UP</span>
+                        </a>
+                        <a href="#hakkimda" class="mobile-rack-link flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#143326] hover:bg-[#1B6B4A] text-white">
+                            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#526B5F]"></span> [PORT 02] Hakkımda</span>
+                            <span class="text-[#A8BFB2]">1000M</span>
+                        </a>
+                        <a href="#egitim" class="mobile-rack-link flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#143326] hover:bg-[#1B6B4A] text-white">
+                            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#526B5F]"></span> [PORT 03] Eğitim</span>
+                            <span class="text-[#A8BFB2]">1000M</span>
+                        </a>
+                        <a href="#yetenekler" class="mobile-rack-link flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#143326] hover:bg-[#1B6B4A] text-white">
+                            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#526B5F]"></span> [PORT 04] Teknik Yetenekler</span>
+                            <span class="text-[#A8BFB2]">1000M</span>
+                        </a>
+                        <a href="#ag-lab" class="mobile-rack-link flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#1B6B4A]/40 border border-[#34D399]/40 text-[#34D399]">
+                            <span>[LAB-BENCH] Canlı Ağ Laboratuvarı</span>
+                            <span>AKTİF</span>
+                        </a>
+                        <a href="#projeler" class="mobile-rack-link flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#143326] hover:bg-[#1B6B4A] text-white">
+                            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#526B5F]"></span> [PORT 05] Projelerim</span>
+                            <span class="text-[#A8BFB2]">1000M</span>
+                        </a>
+                        <a href="#iletisim" class="mobile-rack-link flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#C86D2D] text-white font-bold">
+                            <span>[PORT 06] İletişim</span>
+                            <span>PATCH →</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ 19" Rack Montaj Kulakçığı (Rack Ear) -->
+                <div class="hidden xl:flex flex-col justify-between items-center w-7 py-2.5 ml-2 rounded-r border-l rack-ear shrink-0 select-none">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#07130E] border border-[#526B5F] flex items-center justify-center text-[8px] text-[#8FA89B]">✕</span>
+                    <span class="font-mono text-[8px] tracking-widest text-[#6E8B7D] rotate-90">GIGABIT</span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#07130E] border border-[#526B5F] flex items-center justify-center text-[8px] text-[#8FA89B]">✕</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             01. ANA SAYFA (HERO — BOTANICAL SWISS NETWORK BLUEPRINT)
+        ================================================================== -->
+        <section id="ana-sayfa" class="py-12 sm:py-18 lg:py-20 border-b-2 border-[#0E241B]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <!-- Üst Teknik Koordinat Satırı -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-8 border-b border-[#0E241B]/20 font-mono text-xs text-forest-soft">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-block w-2.5 h-2.5 bg-[#1B6B4A]"></span>
+                        <span class="font-semibold text-[#1B6B4A]">BGT 1011 // SUNUCU İŞLETİM SİSTEMLERİ PORTFOLYOSU</span>
+                    </div>
+                    <div>DOĞUŞ ÜNİVERSİTESİ • İNTERNET VE AĞ TEKNOLOJİLERİ</div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Sol Kolon: Editöryal Tipografi & Tanıtım -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DFEEE7] border border-[#1B6B4A] text-[#0E241B] font-mono text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-[#1B6B4A] animate-ping"></span>
+                            <span>İNTERNET VE AĞ TEKNOLOJİLERİ ÖĞRENCİSİ &amp; NETWORK ENGINEER ADAYI</span>
+                        </div>
+
+                        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#0E241B] leading-[0.98] tracking-tight">
+                            Ömer <span class="italic text-[#1B6B4A]">Davutoğlu</span>
+                        </h1>
+
+                        <p class="font-display font-bold text-lg sm:text-xl text-forest-soft leading-snug">
+                            Veri trafiğinin düzenini, sunucu kararlılığını ve ağ güvenliğini merak eden bir sistem ve ağ öğrencisi.
+                        </p>
+
+                        <p class="text-forest-soft text-base leading-relaxed max-w-2xl">
+                            Kablolama ve yönlendirme kurallarından sanallaştırmaya kadar altyapının görünmeyen katmanlarıyla uğraşmayı seviyorum. BGT 1011 Sunucu İşletim Sistemleri dersi çerçevesinde kurgulanan bu site, statik yayın, DNS çözümleme ve HTTPS altyapısını bir arada sunuyor.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#ag-lab" class="px-6 py-3.5 rounded-xl bg-[#1B6B4A] hover:bg-[#145339] text-white font-display font-bold text-sm tracking-wide border-2 border-[#0E241B] shadow-[4px_4px_0px_#0E241B] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#C86D2D] transition flex items-center gap-2.5">
+                                <i class="fa-solid fa-sliders"></i>
+                                <span>Ağ Laboratuvarını Test Et</span>
+                            </a>
+                            <a href="#projeler" class="px-6 py-3.5 rounded-xl bg-white hover:bg-[#E6ECE3] text-[#0E241B] font-display font-bold text-sm tracking-wide border-2 border-[#0E241B] shadow-[4px_4px_0px_#0E241B] transition flex items-center gap-2">
+                                <span>Projeleri İncele</span>
+                                <i class="fa-solid fa-arrow-down-right"></i>
+                            </a>
+                            <a href="https://github.com/omerithh" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl border-2 border-[#0E241B] text-[#0E241B] hover:bg-[#0E241B] hover:text-[#34D399] font-mono text-xs font-semibold transition flex items-center gap-2">
+                                <i class="fa-brands fa-github"></i>
+                                <span>@omerithh</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon: Canlı Sistem Telemetri Widget'ı -->
+                    <div class="lg:col-span-5">
+                        <div class="forest-card reveal-card rounded-2xl overflow-hidden">
+                            <div class="bg-[#0E241B] text-white px-5 py-3.5 flex items-center justify-between font-mono text-xs">
+                                <span class="font-semibold flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+                                    SYSTEM_TELEMETRY // LIVE
+                                </span>
+                                <span class="px-2 py-0.5 rounded bg-[#1B6B4A] text-[#34D399] border border-[#34D399]/40">ONLINE</span>
+                            </div>
+
+                            <div class="p-6 space-y-4 font-mono text-xs">
+                                <div class="grid grid-cols-3 py-2 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">ÖĞRENCİ NO:</span>
+                                    <span class="col-span-2 font-bold text-[#0E241B]">202607124005</span>
+                                </div>
+                                <div class="grid grid-cols-3 py-2 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">PROTOKOL:</span>
+                                    <span class="col-span-2 font-semibold text-[#1B6B4A]">HTTPS / TLS 1.3 (Port 443)</span>
+                                </div>
+                                <div class="grid grid-cols-3 py-2 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">UPTIME:</span>
+                                    <span id="live-uptime" class="col-span-2 font-bold text-[#C86D2D]">99.98% • 00d 00h 00m 00s</span>
+                                </div>
+                                <div class="grid grid-cols-3 py-2 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">KURUM:</span>
+                                    <span class="col-span-2 text-[#0E241B]">Doğuş Üniversitesi • 1. Sınıf</span>
+                                </div>
+                                <div class="grid grid-cols-3 py-2">
+                                    <span class="text-forest-muted">HOSTING:</span>
+                                    <span class="col-span-2 text-[#1B6B4A] font-semibold">GitHub Pages Static Edge</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#E6ECE3] px-5 py-3 border-t border-[#0E241B] flex items-center justify-between font-mono text-[11px] text-forest-soft">
+                                <span>LINK: 1000BASE-T FULL DUPLEX</span>
+                                <span>STATUS: 200 OK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             02. HAKKIMDA BÖLÜMÜ
+        ================================================================== -->
+        <section id="hakkimda" class="py-16 sm:py-24 border-b-2 border-[#0E241B]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-[#C86D2D]">02 // PROFİL &amp; KARİYER HARİTASI</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-[#0E241B] mt-1">Hakkımda</h2>
+                    </div>
+                    <p class="font-mono text-xs text-forest-muted max-w-sm">
+                        Fiziksel Cat6 RJ45 kablolamadan kurumsal VLAN mimarilerine ve sunucu otomasyonuna uzanan mühendislik yaklaşımı.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-6">
+                    <div class="md:col-span-7 forest-card reveal-card rounded-2xl p-6 sm:p-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#1B6B4A]">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                            <span>AĞ ALTYAPISI, SUNUCU YÖNETİMİ VE OTOMASYON</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-[#0E241B]">
+                            Uçtan Uca Ağ Sistemleri Tasarlayan Bir Network Engineer Olma Yolculuğu
+                        </h3>
+                        <p class="text-forest-soft leading-relaxed">
+                            Doğuş Üniversitesi İnternet ve Ağ Teknolojileri 1. sınıf öğrencisiyim; okul derslerimi bir yandan da <strong>roadmap.sh/network-engineer</strong> yol haritasıyla destekleyerek ilerliyorum. RJ45 kablo çakmaktan başlayıp <strong>Cisco Packet Tracer</strong> üzerinde yedekli yönlendirme, HSRP ve çoklu-VLAN yapıları kurgulayarak ağ mantığını uygulamalı öğreniyorum.
+                        </p>
+                        <p class="text-forest-soft leading-relaxed">
+                            Sunucu tarafında <strong>Windows Server</strong> kurulumları, Active Directory, Group Policy ve RAID 5 gibi temel sistem konularına bakıyorum. İşleri biraz daha pratikleştirmek için de <strong>Python 3</strong> ile basit takip ve otomasyon script'leri yazıyorum.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-5 forest-card reveal-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between bg-[#E6ECE3]">
+                        <div class="space-y-4">
+                            <h3 class="font-display font-bold text-lg text-[#0E241B] border-b border-[#0E241B]/20 pb-3">
+                                Kariyer &amp; Mühendislik Odaklarım
+                            </h3>
+                            <ul class="space-y-4 text-sm text-[#0E241B]">
+                                <li class="flex items-start gap-3">
+                                    <span class="font-mono font-bold text-[#C86D2D]">01.</span>
+                                    <span><strong>Ağ Mühendisliği:</strong> Büyük ölçekli kurumsal ağları tasarlayabilen, yedekli ve kesintisiz çalışan sistemlerin mimarisini kuran bir Network Engineer olmak.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-mono font-bold text-[#C86D2D]">02.</span>
+                                    <span><strong>Siber Güvenlik:</strong> Sadece ağı kurmakla kalmayıp trafiği analiz eden, açıkları önceden yakalayan ve sistemleri dış tehditlere karşı koruyan bir güvenlik uzmanı seviyesine çıkmak.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-[#0E241B]/20 flex items-center justify-between font-mono text-xs">
+                            <span class="text-forest-soft">HEDEF: Network Engineer</span>
+                            <span class="px-2.5 py-1 rounded bg-[#0E241B] text-[#34D399]">ROADMAP AKTİF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             03. EĞİTİM BÖLÜMÜ
+        ================================================================== -->
+        <section id="egitim" class="py-16 sm:py-24 border-b-2 border-[#0E241B] bg-[#E6ECE3]/65">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="mb-12">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-[#C86D2D]">03 // AKADEMİK &amp; TEKNİK EĞİTİM</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-[#0E241B] mt-1">Eğitim</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Üniversite & Ders Kartları -->
+                    <div class="lg:col-span-7 forest-card reveal-card rounded-2xl p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-md bg-[#0E241B] text-[#34D399] font-mono text-xs font-semibold">
+                                2026 — DEVAM EDİYOR • ÖN LİSANS
+                            </span>
+                            <span class="font-mono text-xs text-[#1B6B4A] font-bold">1. SINIF • NO: 202607124005</span>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-2xl text-[#0E241B]">Doğuş Üniversitesi</h3>
+                        <p class="font-display font-bold text-base text-[#1B6B4A] mt-0.5">İnternet ve Ağ Teknolojileri</p>
+
+                        <p class="text-forest-soft text-sm sm:text-base mt-4 leading-relaxed">
+                            Kurumsal ağ altyapılarının kurulumu, anahtarlama ve yönlendirme protokolleri, sunucu işletim sistemleri yönetimi ve programlama temelleri üzerine uygulamalı laboratuvar eğitimi alıyorum.
+                        </p>
+
+                        <div class="mt-6 pt-5 border-t border-[#0E241B]/15">
+                            <div class="font-mono text-xs text-forest-muted uppercase mb-3">2026 Güz Dönemi Ders Modülleri</div>
+                            <div class="grid sm:grid-cols-2 gap-2.5 font-mono text-xs">
+                                <div class="p-3 rounded-xl bg-white border border-[#0E241B] flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#C86D2D]"></span>
+                                    <span class="font-semibold">BGT 1011 • Sunucu İşletim Sistemleri</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-[#0E241B] flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#1B6B4A]"></span>
+                                    <span class="font-semibold">IAT 1001 • Ağ Teknolojilerine Giriş</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-[#0E241B] flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#1B6B4A]"></span>
+                                    <span class="font-semibold">IAT 1003 • Kablosuz Ağ Teknolojileri</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-[#0E241B] flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#1B6B4A]"></span>
+                                    <span class="font-semibold">BLP 1001 • Algoritma ve Programlama</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cisco NetAcad Kartı -->
+                    <div class="lg:col-span-5 forest-card reveal-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#1B6B4A] text-white border border-[#0E241B] flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <div class="font-mono text-xs text-[#C86D2D] font-bold uppercase">SERTİFİKASYON &amp; LAB</div>
+                            <h3 class="font-display font-bold text-xl text-[#0E241B]">Cisco Networking Academy (NetAcad)</h3>
+                            <p class="text-forest-soft text-sm leading-relaxed">
+                                Cisco NetAcad modülleri kapsamında OSI ve TCP/IP katman analizi, Ethernet anahtarlama, IPv4/IPv6 alt ağ planlaması, yönlendirici CLI yapılandırması ve temel ağ güvenliği uygulamalarını tamamlıyorum.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 p-4 rounded-xl bg-[#E6ECE3] border border-[#0E241B] font-mono text-xs space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-forest-soft">Sertifika Yolu:</span>
+                                <span class="font-bold text-[#0E241B]">Networking Essentials → CCNA</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white border border-[#0E241B] rounded-full overflow-hidden">
+                                <div class="h-full bg-[#1B6B4A]" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             04. TEKNİK YETENEKLER & İNTERAKTİF AĞ LABORATUVARI
+        ================================================================== -->
+        <section id="yetenekler" class="py-16 sm:py-24 border-b-2 border-[#0E241B]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="mb-12">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-[#C86D2D]">04 // TEKNOLOJİ YIĞINI &amp; YETKİNLİKLER</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-[#0E241B] mt-1">Teknik Yetenekler</h2>
+                </div>
+
+                <!-- 2 Kategori Yetenek Matrisi (Ağ ve Sunucu — Başlangıç / Temel Seviye) -->
+                <div class="grid md:grid-cols-2 gap-6 mb-16">
+                    <!-- Ağ Teknolojileri -->
+                    <div class="forest-card reveal-card rounded-2xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-[#0E241B]/15 pb-4">
+                                <div>
+                                    <span class="font-mono text-[11px] text-[#C86D2D] font-bold">MODÜL // 01</span>
+                                    <h3 class="font-display font-bold text-xl text-[#0E241B]">Ağ Teknolojileri</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-lg bg-[#DFEEE7] border border-[#0E241B] flex items-center justify-center text-[#1B6B4A] text-lg">
+                                    <i class="fa-solid fa-ethernet"></i>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 font-mono text-xs">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Cisco Packet Tracer &amp; VLAN / HSRP</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Başlangıç Seviyesi</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="skill-fill h-full bg-[#1B6B4A]" style="--target-width: 18%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>IPv4 / CIDR Alt Ağ Planlama</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Başlangıç Seviyesi</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="skill-fill h-full bg-[#1B6B4A]" style="--target-width: 20%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Routing &amp; Switching (OSPF / Trunk)</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Temel Seviye</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="skill-fill h-full bg-[#1B6B4A]" style="--target-width: 16%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Ethernet Kablolama (T568A/B Cat6)</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Başlangıç Seviyesi</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="skill-fill h-full bg-[#1B6B4A]" style="--target-width: 20%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] pt-3 border-t border-[#0E241B]/10">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded bg-[#0E241B] text-[#34D399]">802.1Q VLAN</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">HSRP</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">T568A/B</span>
+                            </div>
+                            <span class="text-forest-muted text-[10px]">SEVİYE: 1 / 5 (TEMEL)</span>
+                        </div>
+                    </div>
+
+                    <!-- Sunucu Sistemleri -->
+                    <div class="forest-card reveal-card rounded-2xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-[#0E241B]/15 pb-4">
+                                <div>
+                                    <span class="font-mono text-[11px] text-[#1B6B4A] font-bold">MODÜL // 02</span>
+                                    <h3 class="font-display font-bold text-xl text-[#0E241B]">Sunucu Sistemleri</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-lg bg-[#DFEEE7] border border-[#0E241B] flex items-center justify-center text-[#1B6B4A] text-lg">
+                                    <i class="fa-solid fa-server"></i>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 font-mono text-xs">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Windows Server &amp; Active Directory</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Başlangıç Seviyesi</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="skill-fill h-full bg-[#1B6B4A]" style="--target-width: 18%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Group Policy (GPO) &amp; NTFS İzinleri</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Temel Seviye</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="skill-fill h-full bg-[#1B6B4A]" style="--target-width: 16%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>DNS / DHCP / HTTP-HTTPS Servisleri</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Başlangıç Seviyesi</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="skill-fill h-full bg-[#1B6B4A]" style="--target-width: 20%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Linux Temelleri &amp; RAID 5 Depolama</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Temel Seviye</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="skill-fill h-full bg-[#1B6B4A]" style="--target-width: 15%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] pt-3 border-t border-[#0E241B]/10">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded bg-[#0E241B] text-[#34D399]">802.1Q VLAN</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">HSRP</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">T568A/B</span>
+                            </div>
+                            <span class="text-forest-muted text-[10px]">SEVİYE: 1 / 5 (TEMEL)</span>
+                        </div>
+                    </div>
+
+                    <!-- Sunucu Sistemleri -->
+                    <div class="forest-card rounded-2xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-[#0E241B]/15 pb-4">
+                                <div>
+                                    <span class="font-mono text-[11px] text-[#1B6B4A] font-bold">MODÜL // 02</span>
+                                    <h3 class="font-display font-bold text-xl text-[#0E241B]">Sunucu Sistemleri</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-lg bg-[#DFEEE7] border border-[#0E241B] flex items-center justify-center text-[#1B6B4A] text-lg">
+                                    <i class="fa-solid fa-server"></i>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3.5 font-mono text-xs">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Windows Server &amp; Active Directory</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Başlangıç Seviyesi</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="h-full bg-[#1B6B4A]" style="width:18%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Group Policy (GPO) &amp; NTFS İzinleri</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Temel Seviye</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="h-full bg-[#1B6B4A]" style="width:16%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>DNS / DHCP / HTTP-HTTPS Servisleri</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Başlangıç Seviyesi</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="h-full bg-[#1B6B4A]" style="width:20%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span>Linux Temelleri &amp; RAID 5 Depolama</span>
+                                        <span class="px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B]/30 text-[#1B6B4A] font-bold text-[10px] shrink-0">Temel Seviye</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#E6ECE3] rounded-full overflow-hidden border border-[#0E241B]/30"><div class="h-full bg-[#1B6B4A]" style="width:15%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] pt-3 border-t border-[#0E241B]/10">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded bg-[#1B6B4A] text-white">WinServer</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">AD DS / GPO</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">Linux CLI</span>
+                            </div>
+                            <span class="text-forest-muted text-[10px]">SEVİYE: 1 / 5 (TEMEL)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =============================================================
+                     ETKİLEŞİMLİ AĞ LABORATUVARI (3 SEKMELİ MÜHENDİSLİK TEZGÂHI)
+                ============================================================== -->
+                <div id="ag-lab" class="pt-10 border-t-2 border-dashed border-[#0E241B]/35">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                        <div>
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-[#1B6B4A]">LAB-BENCH // UYGULAMALI AĞ SIMÜLASYONU</span>
+                            <h3 class="font-serif text-3xl sm:text-4xl text-[#0E241B] mt-1">İnteraktif Ağ Laboratuvarı</h3>
+                        </div>
+                        <p class="font-mono text-xs text-forest-soft max-w-md">
+                            BGT 1011 dersinin temel kavramlarını (DNS, IP, HTTP/HTTPS, Sunucu) canlı paket akışı, CLI konsolu ve IPv4 alt ağ hesaplayıcısıyla deneyimleyin.
+                        </p>
+                    </div>
+
+                    <!-- 3 Laboratuvar Sekmesi -->
+                    <div class="flex flex-wrap gap-2.5 mb-6 font-mono text-xs" role="tablist">
+                        <button type="button" onclick="switchLabTab('sim')" id="tab-btn-sim" class="lab-tab-btn px-4 py-3 rounded-xl bg-[#0E241B] text-[#34D399] font-bold border-2 border-[#0E241B] shadow-[3px_3px_0px_#1B6B4A] transition flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>01. İstemci → DNS → Sunucu Simülatörü</span>
+                        </button>
+                        <button type="button" onclick="switchLabTab('cli')" id="tab-btn-cli" class="lab-tab-btn px-4 py-3 rounded-xl bg-white text-[#0E241B] font-semibold border-2 border-[#0E241B] hover:bg-[#DFEEE7] transition flex items-center gap-2">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>02. Ağ CLI Terminali (omer@forest-net)</span>
+                        </button>
+                        <button type="button" onclick="switchLabTab('subnet')" id="tab-btn-subnet" class="lab-tab-btn px-4 py-3 rounded-xl bg-white text-[#0E241B] font-semibold border-2 border-[#0E241B] hover:bg-[#DFEEE7] transition flex items-center gap-2">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>03. Anlık IPv4 Subnet Hesaplayıcı</span>
+                        </button>
+                    </div>
+
+                    <!-- PANEL 1: CANLI İSTEMCİ -> DNS -> WEB SUNUCUSU PAKET SİMÜLATÖRÜ -->
+                    <div id="lab-panel-sim" class="forest-card-static rounded-2xl p-6 sm:p-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#0E241B]">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded bg-[#1B6B4A] text-white font-mono text-xs font-bold">PANEL-01</span>
+                                    <h4 class="font-display font-bold text-xl text-[#0E241B]">Canlı İstemci → DNS → Sunucu Paket Simülatörü</h4>
+                                </div>
+                                <p class="text-forest-soft text-xs sm:text-sm mt-1">
+                                    Düğümlerin üzerine tıklayarak IP, Port, OSI Katmanı ve görev bilgilerini inceleyin; <strong>Paket Gönder (HTTPS)</strong> ile tam iletişim akışını başlatın.
+                                </p>
+                            </div>
+
+                            <button type="button" id="dispatch-packet-btn" onclick="runHttpsSimulation()" class="px-5 py-3 rounded-xl bg-[#C86D2D] hover:bg-[#AD5A20] disabled:opacity-50 text-white font-display font-bold text-sm border-2 border-[#0E241B] shadow-[3px_3px_0px_#0E241B] transition flex items-center justify-center gap-2 shrink-0">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Paket Gönder (HTTPS)</span>
+                            </button>
+                        </div>
+
+                        <!-- Topoloji Şeması -->
+                        <div class="relative my-8 p-5 sm:p-8 rounded-xl bg-[#F2F4EF] border-2 border-[#0E241B] overflow-hidden">
+                            <div class="hidden md:block absolute top-1/2 left-[18%] right-[18%] border-t-2 border-dashed border-[#0E241B]/50 -translate-y-1/2 z-0"></div>
+
+                            <!-- Hareketli Veri Paketi -->
+                            <div id="data-packet" class="hidden md:flex items-center justify-center px-3 py-1 rounded-full bg-[#C86D2D] text-white border-2 border-[#0E241B] font-mono text-[10px] font-bold shadow-md absolute top-1/2 left-[17%] -translate-x-1/2 -translate-y-1/2 z-20">
+                                PKT
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                                <!-- Düğüm 1: İstemci -->
+                                <button type="button" onclick="selectTopoNode('client')" id="topo-client" class="topo-node text-left p-5 rounded-xl bg-white border-2 border-[#0E241B] cursor-pointer">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="w-10 h-10 rounded-lg bg-[#0E241B] text-[#34D399] flex items-center justify-center text-base">
+                                            <i class="fa-solid fa-laptop"></i>
+                                        </span>
+                                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#E6ECE3] border border-[#0E241B] font-semibold">CLIENT // OSI L7</span>
+                                    </div>
+                                    <h5 class="font-display font-bold text-base text-[#0E241B]">İstemci Tarayıcı</h5>
+                                    <p class="font-mono text-xs text-[#1B6B4A] font-semibold mt-1">IP: 192.168.10.45</p>
+                                    <p class="text-xs text-forest-soft mt-2">HTTPS GET isteği üretir (TCP/443)</p>
+                                </button>
+
+                                <!-- Düğüm 2: DNS Çözümleyici -->
+                                <button type="button" onclick="selectTopoNode('dns')" id="topo-dns" class="topo-node text-left p-5 rounded-xl bg-white border-2 border-[#0E241B] cursor-pointer">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="w-10 h-10 rounded-lg bg-[#C86D2D] text-white flex items-center justify-center text-base">
+                                            <i class="fa-solid fa-signs-post"></i>
+                                        </span>
+                                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#F7EAE0] border border-[#C86D2D] text-[#0E241B] font-semibold">DNS // UDP 53</span>
+                                    </div>
+                                    <h5 class="font-display font-bold text-base text-[#0E241B]">DNS Çözümleyici</h5>
+                                    <p class="font-mono text-xs text-[#C86D2D] font-semibold mt-1">IP: 8.8.8.8 / 1.1.1.1</p>
+                                    <p class="text-xs text-forest-soft mt-2">Alan adını A Kaydı ile IPv4'e çevirir</p>
+                                </button>
+
+                                <!-- Düğüm 3: Web Sunucusu -->
+                                <button type="button" onclick="selectTopoNode('server')" id="topo-server" class="topo-node text-left p-5 rounded-xl bg-white border-2 border-[#0E241B] cursor-pointer">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="w-10 h-10 rounded-lg bg-[#1B6B4A] text-white flex items-center justify-center text-base">
+                                            <i class="fa-solid fa-server"></i>
+                                        </span>
+                                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#DFEEE7] border border-[#1B6B4A] text-[#1B6B4A] font-semibold">HOST // TCP 443</span>
+                                    </div>
+                                    <h5 class="font-display font-bold text-base text-[#0E241B]">Web Sunucusu (GitHub Pages)</h5>
+                                    <p class="font-mono text-xs text-[#1B6B4A] font-semibold mt-1">IP: 185.199.108.153</p>
+                                    <p class="text-xs text-forest-soft mt-2">index.html dosyasını TLS 1.3 ile sunar</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Düğüm Detay Kartı & Canlı Paket Günlüğü -->
+                        <div class="grid md:grid-cols-12 gap-4">
+                            <div class="md:col-span-5 p-4 rounded-xl bg-white border-2 border-[#0E241B]">
+                                <div class="font-mono text-[11px] font-bold text-[#C86D2D] uppercase mb-2">
+                                    SEÇİLİ DÜĞÜM DENETÇİSİ (INSPECTOR)
+                                </div>
+                                <div id="topo-inspector" class="text-xs sm:text-sm text-[#0E241B] space-y-1.5">
+                                    <p class="font-display font-bold">İstemci Tarayıcı (192.168.10.45)</p>
+                                    <p class="font-mono text-xs text-[#1B6B4A]">OSI Katmanı: L7 Uygulama &amp; L4 İletim</p>
+                                    <p class="text-xs text-forest-soft leading-relaxed">Kullanıcının girdiği alan adını DNS sunucusundan sorgular ve çözümlenen IP adresine TLS 1.3 şifreli HTTP GET isteği gönderir.</p>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-7 p-4 rounded-xl bg-[#0E241B] text-white border-2 border-[#0E241B] font-mono text-xs">
+                                <div class="flex items-center justify-between pb-2 mb-2 border-b border-[#34D399]/20">
+                                    <span class="text-[#A8BFB2]">CANLI_PAKET_GÜNLÜĞÜ (TRACE)</span>
+                                    <span id="trace-status" class="text-[#34D399] font-semibold">HAZIR</span>
+                                </div>
+                                <div id="trace-log-list" class="space-y-1.5 max-h-36 overflow-y-auto text-[#E6ECE3]">
+                                    <div class="text-[#A8BFB2]">[00:00.00] DNS sorgusu ve TLS el sıkışmasını izlemek için "Paket Gönder (HTTPS)" butonuna tıklayın.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL 2: İNTERAKTİF AĞ CLI TERMİNALİ (omer@forest-net:~$) -->
+                    <div id="lab-panel-cli" class="hidden forest-card-static rounded-2xl overflow-hidden">
+                        <div class="bg-[#0E241B] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-[#34D399]/20">
+                            <div class="flex items-center gap-2.5 font-mono text-xs">
+                                <span class="px-2 py-0.5 rounded bg-[#1B6B4A] text-[#34D399] font-bold">PANEL-02</span>
+                                <span class="font-semibold text-white">omer@forest-net:~$</span>
+                            </div>
+
+                            <!-- Tıklanabilir Hızlı Komut Çipleri -->
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                                <button type="button" onclick="triggerPresetCmd('help')" class="px-2.5 py-1 rounded bg-[#143326] border border-[#34D399]/30 hover:bg-[#1B6B4A] text-[#34D399] transition">help</button>
+                                <button type="button" onclick="triggerPresetCmd('ping omerdavutoglu.github.io')" class="px-2.5 py-1 rounded bg-[#143326] border border-[#34D399]/30 hover:bg-[#1B6B4A] text-white transition">ping</button>
+                                <button type="button" onclick="triggerPresetCmd('nslookup omerdavutoglu.github.io')" class="px-2.5 py-1 rounded bg-[#143326] border border-[#34D399]/30 hover:bg-[#1B6B4A] text-white transition">nslookup</button>
+                                <button type="button" onclick="triggerPresetCmd('tracert')" class="px-2.5 py-1 rounded bg-[#143326] border border-[#34D399]/30 hover:bg-[#1B6B4A] text-white transition">tracert</button>
+                                <button type="button" onclick="triggerPresetCmd('ipconfig')" class="px-2.5 py-1 rounded bg-[#143326] border border-[#34D399]/30 hover:bg-[#1B6B4A] text-white transition">ipconfig</button>
+                                <button type="button" onclick="triggerPresetCmd('arp -a')" class="px-2.5 py-1 rounded bg-[#143326] border border-[#34D399]/30 hover:bg-[#1B6B4A] text-white transition">arp -a</button>
+                                <button type="button" onclick="triggerPresetCmd('clear')" class="px-2.5 py-1 rounded bg-[#C86D2D] hover:bg-[#AD5A20] text-white font-semibold transition">clear</button>
+                            </div>
+                        </div>
+
+                        <div id="terminal-screen" class="p-5 sm:p-6 bg-[#112B20] text-[#E6ECE3] font-mono text-xs leading-relaxed h-80 overflow-y-auto space-y-2.5">
+                            <div class="text-[#34D399] font-semibold">ForestNet Network Diagnostic Shell v1.4 — Doğuş Üniversitesi BGT 1011 Lab</div>
+                            <div class="text-[#A8BFB2]">Kullanılabilir ağ teşhis komutlarını görmek için <span class="text-[#C86D2D] font-bold">help</span> yazın veya yukarıdaki komut butonlarına tıklayın.</div>
+                        </div>
+
+                        <form id="terminal-form" class="bg-[#0E241B] border-t border-[#34D399]/20 px-5 py-3.5 flex items-center gap-2.5">
+                            <span class="font-mono text-xs text-[#34D399] font-semibold shrink-0">omer@forest-net:~$</span>
+                            <input type="text" id="terminal-input" autocomplete="off" placeholder="Komut girin: help, ping, nslookup, tracert, ipconfig, arp -a, clear..."
+                                class="w-full bg-transparent font-mono text-xs text-white focus:outline-none placeholder-[#6E8B7D]">
+                            <button type="submit" class="px-4 py-1.5 rounded-lg bg-[#C86D2D] hover:bg-[#AD5A20] text-white font-mono font-bold text-xs transition shrink-0">
+                                Çalıştır
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- PANEL 3: ANLIK IPV4 SUBNET HESAPLAYICI -->
+                    <div id="lab-panel-subnet" class="hidden forest-card-static rounded-2xl p-6 sm:p-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#0E241B] mb-6">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded bg-[#0E241B] text-[#34D399] font-mono text-xs font-bold">PANEL-03</span>
+                                    <h4 class="font-display font-bold text-xl text-[#0E241B]">Anlık IPv4 / CIDR Alt Ağ (Subnet) Hesaplayıcı</h4>
+                                </div>
+                                <p class="text-forest-soft text-xs sm:text-sm mt-1">
+                                    VLAN segmentasyonu ve kurumsal IP planlaması için IPv4 adresi ve CIDR önekini (/8 – /30) seçin; sonuçlar anında güncellenir.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid lg:grid-cols-12 gap-6 items-start">
+                            <div class="lg:col-span-5 space-y-4">
+                                <div>
+                                    <label for="calc-ip" class="block font-mono text-xs font-bold text-[#0E241B] mb-1.5">IPV4 ADRESİ</label>
+                                    <input type="text" id="calc-ip" value="192.168.10.45" placeholder="192.168.10.45"
+                                        class="w-full px-4 py-3 rounded-xl bg-[#F2F4EF] border-2 border-[#0E241B] focus:border-[#1B6B4A] focus:outline-none font-mono text-sm font-bold text-[#0E241B]">
+                                </div>
+
+                                <div>
+                                    <label for="calc-cidr" class="block font-mono text-xs font-bold text-[#0E241B] mb-1.5">CIDR ÖNEKİ (/8 — /30)</label>
+                                    <select id="calc-cidr" class="w-full px-4 py-3 rounded-xl bg-[#F2F4EF] border-2 border-[#0E241B] focus:border-[#1B6B4A] focus:outline-none font-mono text-sm font-bold text-[#C86D2D]">
+                                        <option value="8">/8 (255.0.0.0)</option>
+                                        <option value="16">/16 (255.255.0.0)</option>
+                                        <option value="24">/24 (255.255.255.0)</option>
+                                        <option value="25">/25 (255.255.255.128)</option>
+                                        <option value="26" selected>/26 (255.255.255.192)</option>
+                                        <option value="27">/27 (255.255.255.224)</option>
+                                        <option value="28">/28 (255.255.255.240)</option>
+                                        <option value="29">/29 (255.255.255.248)</option>
+                                        <option value="30">/30 (255.255.255.252 — Point-to-Point)</option>
+                                    </select>
+                                </div>
+
+                                <div id="calc-error" class="hidden p-3 rounded-xl bg-[#F7EAE0] border-2 border-[#C86D2D] text-[#0E241B] font-mono text-xs font-semibold">
+                                    ⚠ Geçerli bir IPv4 adresi girin (Örn: 192.168.10.45).
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-[#F2F4EF] border-2 border-[#0E241B] font-mono text-xs sm:text-sm space-y-2.5">
+                                <div class="flex justify-between py-1.5 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">Alt Ağ Maskesi (Subnet Mask):</span>
+                                    <span id="out-mask" class="font-bold text-[#0E241B]">255.255.255.192</span>
+                                </div>
+                                <div class="flex justify-between py-1.5 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">Wildcard Maskesi:</span>
+                                    <span id="out-wildcard" class="font-bold text-[#0E241B]">0.0.0.63</span>
+                                </div>
+                                <div class="flex justify-between py-1.5 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">Ağ Adresi (Network Address):</span>
+                                    <span id="out-net" class="font-bold text-[#1B6B4A]">192.168.10.0/26</span>
+                                </div>
+                                <div class="flex justify-between py-1.5 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">Yayın Adresi (Broadcast Address):</span>
+                                    <span id="out-bcast" class="font-bold text-[#0E241B]">192.168.10.63</span>
+                                </div>
+                                <div class="flex justify-between py-1.5 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">İlk Kullanılabilir Host (First Host):</span>
+                                    <span id="out-first" class="font-bold text-[#C86D2D]">192.168.10.1</span>
+                                </div>
+                                <div class="flex justify-between py-1.5 border-b border-[#0E241B]/15">
+                                    <span class="text-forest-muted">Son Kullanılabilir Host (Last Host):</span>
+                                    <span id="out-last" class="font-bold text-[#C86D2D]">192.168.10.62</span>
+                                </div>
+                                <div class="flex justify-between pt-2">
+                                    <span class="text-forest-muted font-semibold">Toplam Kullanılabilir Host:</span>
+                                    <span id="out-hosts" class="px-2.5 py-0.5 rounded bg-[#0E241B] text-[#34D399] font-extrabold">62 Kullanılabilir Host</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             05. PROJELERİM BÖLÜMÜ (FİLTRELENEBİLİR KARTLAR + TEKNİK ŞARTNAME)
+        ================================================================== -->
+        <section id="projeler" class="py-16 sm:py-24 border-b-2 border-[#0E241B] bg-[#E6ECE3]/55">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-[#C86D2D]">05 // UYGULAMALI ÇALIŞMALAR</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-[#0E241B] mt-1">Projelerim</h2>
+                    </div>
+
+                    <!-- Kategori Filtreleri -->
+                    <div class="flex flex-wrap gap-2 font-mono text-xs" id="proj-filters">
+                        <button type="button" data-cat="all" class="proj-filter-btn px-3.5 py-2 rounded-lg bg-[#0E241B] text-[#34D399] font-semibold border border-[#0E241B] transition">
+                            Tümü (4)
+                        </button>
+                        <button type="button" data-cat="ag" class="proj-filter-btn px-3.5 py-2 rounded-lg bg-white text-[#0E241B] border border-[#0E241B] hover:bg-[#DFEEE7] transition">
+                            Ağ Topolojisi
+                        </button>
+                        <button type="button" data-cat="sunucu" class="proj-filter-btn px-3.5 py-2 rounded-lg bg-white text-[#0E241B] border border-[#0E241B] hover:bg-[#DFEEE7] transition">
+                            Sunucu &amp; Sistem
+                        </button>
+                        <button type="button" data-cat="python" class="proj-filter-btn px-3.5 py-2 rounded-lg bg-white text-[#0E241B] border border-[#0E241B] hover:bg-[#DFEEE7] transition">
+                            Python
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Proje Kartı -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Proje 1 -->
+                    <article data-cat="ag" class="proj-item forest-card reveal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between font-mono text-xs">
+                                <span class="px-2.5 py-1 rounded bg-[#1B6B4A] text-white font-bold">AĞ TOPOLOJİSİ</span>
+                                <span class="text-forest-muted">PRJ-01 // PACKET TRACER</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-[#0E241B]">
+                                Çoklu-VLAN Üniversite Kampüs Ağı (HSRP &amp; Redundancy)
+                            </h3>
+                            <p class="text-forest-soft text-sm leading-relaxed">
+                                3 adet Cisco 2911 yönlendirici üzerinde HSRP ağ geçidi yedekliliği, Cisco 2960-24TT anahtarlarda departman bazlı VLAN segmentasyonu, Kablosuz Erişim Noktaları (AP) ve merkezi sunucu bağlantısı içeren kampüs ağı topolojisi.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-2">
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">3x Cisco 2911 (HSRP)</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">Cisco 2960-24TT</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">VLAN &amp; AP</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proje 2 -->
+                    <article data-cat="sunucu" class="proj-item forest-card reveal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between font-mono text-xs">
+                                <span class="px-2.5 py-1 rounded bg-[#0E241B] text-[#34D399] font-bold">SUNUCU &amp; SİSTEM</span>
+                                <span class="text-forest-muted">PRJ-02 // WINDOWS SERVER</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-[#0E241B]">
+                                Windows Server Kurumsal Ağ &amp; Active Directory Altyapısı
+                            </h3>
+                            <p class="text-forest-soft text-sm leading-relaxed">
+                                AD DS etki alanı denetleyicisi, kurumsal Organizational Unit (OU) hiyerarşisi, Group Policy (GPO) güvenlik politikaları, NTFS/Paylaşım izin matrisi ve RAID 5 disk yedekliliği ile yapılandırılmış kurumsal sunucu altyapısı.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-2">
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">AD DS &amp; OU</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">Group Policy (GPO)</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">NTFS &amp; RAID 5</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proje 3 -->
+                    <article data-cat="python" class="proj-item forest-card reveal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between font-mono text-xs">
+                                <span class="px-2.5 py-1 rounded bg-[#C86D2D] text-white font-bold">PYTHON</span>
+                                <span class="text-forest-muted">PRJ-03 // PYTHON 3 CLI</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-[#0E241B]">
+                                RKS TNT 202 Yakıt, Menzil ve Bakım Takip Otomasyonu
+                            </h3>
+                            <p class="text-forest-soft text-sm leading-relaxed">
+                                Python 3 tabanlı modüler veri analizi mimarisiyle geliştirilen; yakıt tüketimi, depo menzil tahmini, periyodik bakım maliyetleri ve yedek parça stok yönetimini gerçekleştiren CLI otomasyon yazılımı.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-2">
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">Python 3 Modüler</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">Menzil &amp; Yakıt Analizi</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">Parça Stok Yönetimi</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proje 4 -->
+                    <article data-cat="ag" class="proj-item forest-card reveal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between font-mono text-xs">
+                                <span class="px-2.5 py-1 rounded bg-[#1B6B4A] text-white font-bold">AĞ TOPOLOJİSİ</span>
+                                <span class="text-forest-muted">PRJ-04 // OSI LAYER 1</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-[#0E241B]">
+                                Fiziksel Katman (Layer 1) Cat6 Kablolama &amp; Topoloji Analizi
+                            </h3>
+                            <p class="text-forest-soft text-sm leading-relaxed">
+                                T568B standardına göre Cat6 RJ45 konnektör sonlandırma uygulaması, Ağaç (Tree) ve Halka (Ring) fiziksel topolojilerinin hata toleransı karşılaştırması ve 0-1 bit sinyal iletim modeli çalışması.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-2">
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">T568B RJ45</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">Ağaç / Halka Topoloji</span>
+                                <span class="px-2.5 py-1 rounded bg-[#E6ECE3] border border-[#0E241B]/30">0-1 Bit Sinyal Modeli</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             06. İLETİŞİM BÖLÜMÜ (GÜVENLİ — HASSAS BİLGİ İÇERMEZ)
+        ================================================================== -->
+        <section id="iletisim" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="mb-12">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-[#C86D2D]">06 // İLETİŞİM KANALLARI</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-[#0E241B] mt-1">İletişim</h2>
+                    <p class="text-forest-soft text-sm sm:text-base mt-2 max-w-2xl">
+                        Ağ mühendisliği projeleri, sunucu laboratuvarı çalışmaları ve akademik/staj iş birlikleri için aşağıdaki kamuya açık profesyonel kanallardan ulaşabilirsiniz.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Sol Kolon: Profesyonel Kanallar -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <a href="https://github.com/omerithh" target="_blank" rel="noopener noreferrer" class="forest-card reveal-card rounded-2xl p-5 flex items-center justify-between group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-[#0E241B] text-[#34D399] flex items-center justify-center text-xl">
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-[#0E241B]">GitHub (@omerithh)</h3>
+                                    <p class="font-mono text-xs text-forest-muted">github.com/omerithh</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[#0E241B] group-hover:text-[#1B6B4A] transition"></i>
+                        </a>
+
+                        <!-- E-Posta Kopyalama Kartı -->
+                        <div class="forest-card-static reveal-card rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-[#C86D2D] text-white border border-[#0E241B] flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-[#0E241B]">Proje &amp; Akademik İletişim</h3>
+                                        <p id="safe-email" class="font-mono text-xs text-forest-soft">202607124005@dogus.edu.tr</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copySafeEmail()" class="px-3 py-2 rounded-lg bg-[#0E241B] hover:bg-[#1B6B4A] text-[#34D399] hover:text-white font-mono text-xs font-semibold transition shrink-0">
+                                    Kopyala
+                                </button>
+                            </div>
+                            <p id="email-copied-toast" class="hidden font-mono text-xs font-semibold text-[#1B6B4A]">
+                                ✓ İletişim adresi panoya kopyalandı.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon: İletişim Formu Önizlemesi -->
+                    <div class="lg:col-span-7 forest-card-static reveal-card rounded-2xl p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-lg text-[#0E241B]">İletişim Formu Önizlemesi</h3>
+                            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#DFEEE7] text-[#1B6B4A] font-semibold">HTTPS FORM</span>
+                        </div>
+                        <form id="portfolio-contact-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="msg-name" class="block font-mono text-[11px] font-bold text-forest-soft mb-1.5">ADINIZ SOYADINIZ</label>
+                                    <input type="text" id="msg-name" required placeholder="Adınız Soyadınız"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-[#F2F4EF] border-2 border-[#0E241B] focus:border-[#1B6B4A] focus:outline-none text-sm text-[#0E241B]">
+                                </div>
+                                <div>
+                                    <label for="msg-email" class="block font-mono text-[11px] font-bold text-forest-soft mb-1.5">E-POSTA ADRESİNİZ</label>
+                                    <input type="email" id="msg-email" required placeholder="ornek@alanadi.com"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-[#F2F4EF] border-2 border-[#0E241B] focus:border-[#1B6B4A] focus:outline-none text-sm text-[#0E241B]">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="msg-subject" class="block font-mono text-[11px] font-bold text-forest-soft mb-1.5">KONU</label>
+                                <input type="text" id="msg-subject" required placeholder="Ağ Mimarisi / Staj / Proje Görüşmesi"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-[#F2F4EF] border-2 border-[#0E241B] focus:border-[#1B6B4A] focus:outline-none text-sm text-[#0E241B]">
+                            </div>
+
+                            <div>
+                                <label for="msg-body" class="block font-mono text-[11px] font-bold text-forest-soft mb-1.5">MESAJINIZ</label>
+                                <textarea id="msg-body" rows="4" required placeholder="Mesajınızı buraya yazabilirsiniz..."
+                                    class="w-full px-4 py-2.5 rounded-xl bg-[#F2F4EF] border-2 border-[#0E241B] focus:border-[#1B6B4A] focus:outline-none text-sm text-[#0E241B]"></textarea>
+                            </div>
+
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-[#1B6B4A] hover:bg-[#145339] text-white font-display font-bold text-sm border-2 border-[#0E241B] shadow-[3px_3px_0px_#0E241B] transition flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Mesajı Gönder</span>
+                            </button>
+
+                            <div id="contact-feedback-box" class="hidden p-3.5 rounded-xl bg-[#DFEEE7] border-2 border-[#1B6B4A] text-[#0E241B] font-mono text-xs font-semibold">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-[#0E241B] text-white py-8 border-t-2 border-[#1B6B4A]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+            <div>
+                © 2026 <span class="text-[#34D399] font-bold">ÖMER DAVUTOĞLU</span> • Doğuş Üniversitesi İnternet ve Ağ Teknolojileri
+            </div>
+            <div class="flex items-center gap-4 text-[#A8BFB2]">
+                <a href="https://github.com/omerithh" target="_blank" rel="noopener noreferrer" class="hover:text-[#34D399] transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-github"></i>
+                    <span>github.com/omerithh</span>
+                </a>
+                <span>• BGT 1011</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Etkileşim Katmanı -->
+    <script>
+        /* =============================================================
+           1. CANLI SİSTEM UPTIME SAYACI
+        ============================================================== */
+        let sessionSeconds = 0;
+        setInterval(() => {
+            sessionSeconds++;
+            const hrs = String(Math.floor(sessionSeconds / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((sessionSeconds % 3600) / 60)).padStart(2, '0');
+            const secs = String(sessionSeconds % 60).padStart(2, '0');
+            const uptimeEl = document.getElementById('live-uptime');
+            if (uptimeEl) {
+                uptimeEl.textContent = `99.98% • 00d ${hrs}h ${mins}m ${secs}s`;
+            }
+        }, 1000);
+
+        /* =============================================================
+           2. FİZİKSEL CAT6 ETHERNET KABLOSU, PANEL KATLA/AÇ & SÜRÜKLE-BIRAK
+        ============================================================== */
+        const mobileRackBtn = document.getElementById('mobile-rack-btn');
+        const mobileRackMenu = document.getElementById('mobile-rack-menu');
+        const rackMenuIcon = document.getElementById('rack-menu-icon');
+
+        mobileRackBtn.addEventListener('click', () => {
+            mobileRackMenu.classList.toggle('hidden');
+            const open = !mobileRackMenu.classList.contains('hidden');
+            rackMenuIcon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        });
+
+        document.querySelectorAll('.mobile-rack-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileRackMenu.classList.add('hidden');
+                rackMenuIcon.className = 'fa-solid fa-bars';
+            });
+        });
+
+        // Masaüstü Switch Panelini Katla / Aç Kontrolü
+        const toggleRackPanelBtn = document.getElementById('toggle-rack-panel-btn');
+        const patchPanelContainer = document.getElementById('patch-panel-container');
+        const toggleRackLabel = document.getElementById('toggle-rack-label');
+        const toggleRackIcon = document.getElementById('toggle-rack-icon');
+        let isRackCollapsed = false;
+
+        if (toggleRackPanelBtn && patchPanelContainer) {
+            toggleRackPanelBtn.addEventListener('click', () => {
+                isRackCollapsed = !isRackCollapsed;
+                if (isRackCollapsed) {
+                    patchPanelContainer.classList.remove('lg:block');
+                    patchPanelContainer.classList.add('hidden');
+                    toggleRackLabel.textContent = 'Paneli Aç';
+                    toggleRackIcon.className = 'fa-solid fa-chevron-down text-[#C86D2D]';
+                    toggleRackPanelBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    patchPanelContainer.classList.remove('hidden');
+                    patchPanelContainer.classList.add('lg:block');
+                    toggleRackLabel.textContent = 'Paneli Gizle';
+                    toggleRackIcon.className = 'fa-solid fa-chevron-up text-[#34D399]';
+                    toggleRackPanelBtn.setAttribute('aria-expanded', 'true');
+                    requestAnimationFrame(() => {
+                        const currentActive = document.querySelector('.rj45-port.active-port');
+                        if (currentActive) animateRj45UnplugAndPlug(currentActive, true);
+                    });
+                }
+            });
+        }
+
+        let currentPlugX = null;
+        let currentPlugY = null;
+        let plugAnimFrame = null;
+        let activePortSection = 'ana-sayfa';
+        let isDraggingCable = false;
+        let hoveredDragPort = null;
+
+        function getTrunkOrigin() {
+            const container = document.getElementById('patch-panel-container');
+            const uplink = document.getElementById('uplink-port');
+            const cRect = container.getBoundingClientRect();
+            const uRect = uplink.getBoundingClientRect();
+            return {
+                startX: (uRect.left - cRect.left) + (uRect.width * 0.5),
+                startY: (uRect.bottom - cRect.top) - 6
+            };
+        }
+
+        function getSocketCoordinates(targetPortEl) {
+            const container = document.getElementById('patch-panel-container');
+            const socketShield = targetPortEl.querySelector('.rj45-shield') || targetPortEl;
+            const cRect = container.getBoundingClientRect();
+            const sRect = socketShield.getBoundingClientRect();
+            const { startX, startY } = getTrunkOrigin();
+
+            // Hedef RJ45 dişi soket merkezi
+            const endX = (sRect.left - cRect.left) + (sRect.width * 0.5);
+            const endY = (sRect.bottom - cRect.top) - 4;
+
+            return { startX, startY, endX, endY };
+        }
+
+        function renderCableGeometry(startX, startY, plugX, plugY) {
+            const path = document.getElementById('patch-cable-path');
+            const shadow = document.getElementById('patch-cable-shadow');
+            const highlight = document.getElementById('patch-cable-highlight');
+            const plugGroup = document.getElementById('rj45-male-plug');
+
+            if (!path || !plugGroup) return;
+
+            const cableTipY = plugY + 7;
+            const span = Math.abs(plugX - startX);
+            const gravitySag = Math.min(36, Math.max(20, span * 0.065));
+
+            const d = `M ${startX} ${startY} C ${startX + 26} ${startY + gravitySag}, ${plugX - 24} ${cableTipY + gravitySag}, ${plugX} ${cableTipY}`;
+
+            path.setAttribute('d', d);
+            shadow.setAttribute('d', d);
+            highlight.setAttribute('d', d);
+
+            plugGroup.setAttribute('transform', `translate(${plugX}, ${plugY})`);
+        }
+
+        function animateRj45UnplugAndPlug(targetPortEl, immediate = false) {
+            const container = document.getElementById('patch-panel-container');
+            if (!container || !targetPortEl || container.offsetParent === null) return;
+
+            const { startX, startY, endX, endY } = getSocketCoordinates(targetPortEl);
+
+            if (immediate || currentPlugX === null) {
+                currentPlugX = endX;
+                currentPlugY = endY;
+                renderCableGeometry(startX, startY, endX, endY);
+                return;
+            }
+
+            if (plugAnimFrame) cancelAnimationFrame(plugAnimFrame);
+
+            const fromX = currentPlugX;
+            const fromY = currentPlugY;
+            const unplugDropY = Math.max(fromY, endY) + 17;
+            const duration = 340;
+            const startTime = performance.now();
+
+            function step(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(1, elapsed / duration);
+
+                let px, py;
+                if (t < 0.25) {
+                    const p = t / 0.25;
+                    px = fromX;
+                    py = fromY + (unplugDropY - fromY) * p;
+                } else if (t < 0.75) {
+                    const p = (t - 0.25) / 0.5;
+                    const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+                    px = fromX + (endX - fromX) * ease;
+                    py = unplugDropY;
+                } else {
+                    const p = (t - 0.75) / 0.25;
+                    const easeOut = 1 - Math.pow(1 - p, 2);
+                    px = endX;
+                    py = unplugDropY + (endY - unplugDropY) * easeOut;
+                }
+
+                currentPlugX = px;
+                currentPlugY = py;
+                renderCableGeometry(startX, startY, px, py);
+
+                if (t < 1) {
+                    plugAnimFrame = requestAnimationFrame(step);
+                } else {
+                    currentPlugX = endX;
+                    currentPlugY = endY;
+                    renderCableGeometry(startX, startY, endX, endY);
+                    targetPortEl.classList.remove('port-snapped');
+                    void targetPortEl.offsetWidth;
+                    targetPortEl.classList.add('port-snapped');
+                }
+            }
+
+            plugAnimFrame = requestAnimationFrame(step);
+        }
+
+        const portLinks = document.querySelectorAll('.rj45-port');
+        function setActivePort(sectionId, immediate = false) {
+            const resolvedId = sectionId === 'ag-lab' ? 'yetenekler' : sectionId;
+            if (!immediate && resolvedId === activePortSection) return;
+            activePortSection = resolvedId;
+
+            let matchedPort = null;
+            portLinks.forEach(port => {
+                const target = port.getAttribute('data-port');
+                if (target === resolvedId) {
+                    port.classList.add('active-port');
+                    matchedPort = port;
+                    const pNum = port.getAttribute('data-port-num');
+                    const pLabel = port.getAttribute('data-port-label');
+                    const pill = document.getElementById('active-port-pill');
+                    if (pill && pNum && pLabel) {
+                        pill.textContent = `PORT ${pNum} • ${pLabel}`;
+                    }
+                } else {
+                    port.classList.remove('active-port');
+                }
+            });
+
+            if (matchedPort) {
+                animateRj45UnplugAndPlug(matchedPort, immediate);
+            }
+        }
+
+        portLinks.forEach(port => {
+            port.addEventListener('click', () => {
+                setActivePort(port.getAttribute('data-port'), false);
+            });
+        });
+
+        /* =============================================================
+           2B. ÖZGÜR SÜRÜKLE-BIRAK (DRAG & DROP) ETHERNET KABLOSU ETKİLEŞİMİ
+        ============================================================== */
+        const rj45MalePlug = document.getElementById('rj45-male-plug');
+        const uplinkPort = document.getElementById('uplink-port');
+
+        function startCableDrag(clientX, clientY) {
+            if (!patchPanelContainer || patchPanelContainer.offsetParent === null) return;
+            if (plugAnimFrame) cancelAnimationFrame(plugAnimFrame);
+            isDraggingCable = true;
+            updateCableDragPosition(clientX, clientY);
+        }
+
+        function updateCableDragPosition(clientX, clientY) {
+            if (!isDraggingCable) return;
+            const cRect = patchPanelContainer.getBoundingClientRect();
+            const { startX, startY } = getTrunkOrigin();
+
+            // Kabloyu switch şasisi sınırları içinde özgürce hareket ettir
+            const plugX = Math.max(20, Math.min(cRect.width - 20, clientX - cRect.left));
+            const plugY = Math.max(10, Math.min(cRect.height + 36, clientY - cRect.top));
+
+            currentPlugX = plugX;
+            currentPlugY = plugY;
+            renderCableGeometry(startX, startY, plugX, plugY);
+
+            // Altındaki veya en yakın hedef portu manyetik olarak vurgula
+            let closestPort = null;
+            let minDistance = Infinity;
+            portLinks.forEach(port => {
+                port.classList.remove('drag-target-hover');
+                const pRect = port.getBoundingClientRect();
+                const centerX = pRect.left + pRect.width / 2;
+                const centerY = pRect.top + pRect.height / 2;
+                const dist = Math.hypot(clientX - centerX, clientY - centerY);
+                if (dist < minDistance && dist < 130) {
+                    minDistance = dist;
+                    closestPort = port;
+                }
+            });
+
+            hoveredDragPort = closestPort;
+            if (hoveredDragPort) {
+                hoveredDragPort.classList.add('drag-target-hover');
+            }
+        }
+
+        function finishCableDrag() {
+            if (!isDraggingCable) return;
+            isDraggingCable = false;
+
+            portLinks.forEach(p => p.classList.remove('drag-target-hover'));
+
+            if (hoveredDragPort) {
+                const targetId = hoveredDragPort.getAttribute('data-port');
+                hoveredDragPort = null;
+                setActivePort(targetId, false);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else {
+                // Boşluğa bırakılırsa mevcut aktif porta geri takılır
+                const activeEl = document.querySelector('.rj45-port.active-port');
+                if (activeEl) animateRj45UnplugAndPlug(activeEl, false);
+            }
+        }
+
+        if (rj45MalePlug) {
+            rj45MalePlug.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                startCableDrag(e.clientX, e.clientY);
+            });
+            rj45MalePlug.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) {
+                    e.preventDefault();
+                    startCableDrag(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: false });
+        }
+
+        if (uplinkPort) {
+            uplinkPort.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                startCableDrag(e.clientX, e.clientY);
+            });
+            uplinkPort.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) {
+                    e.preventDefault();
+                    startCableDrag(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: false });
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            if (isDraggingCable) {
+                updateCableDragPosition(e.clientX, e.clientY);
+            }
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (isDraggingCable && e.touches.length > 0) {
+                e.preventDefault();
+                updateCableDragPosition(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: false });
+
+        window.addEventListener('mouseup', () => {
+            if (isDraggingCable) finishCableDrag();
+        });
+
+        window.addEventListener('touchend', () => {
+            if (isDraggingCable) finishCableDrag();
+        });
+
+        // Sayfa kaydırılınca (sürükleme yapılmıyorsa) otomatik port güncellemesi
+        const observedSections = ['ana-sayfa', 'hakkimda', 'egitim', 'yetenekler', 'ag-lab', 'projeler', 'iletisim'];
+        window.addEventListener('scroll', () => {
+            if (isDraggingCable) return;
+            const scrollPos = window.scrollY + 180;
+            for (const id of observedSections) {
+                const sec = document.getElementById(id);
+                if (sec && scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+                    setActivePort(id, false);
+                    break;
+                }
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            const currentActive = document.querySelector('.rj45-port.active-port');
+            if (currentActive) animateRj45UnplugAndPlug(currentActive, true);
+        });
+
+        window.addEventListener('load', () => {
+            const initialActive = document.querySelector('.rj45-port.active-port');
+            if (initialActive) animateRj45UnplugAndPlug(initialActive, true);
+            computeIpv4Subnet();
+        });
+
+        /* =============================================================
+           3. AĞ LABORATUVARI SEKME YÖNETİMİ
+        ============================================================== */
+        function switchLabTab(tabKey) {
+            const keys = ['sim', 'cli', 'subnet'];
+            keys.forEach(k => {
+                const panel = document.getElementById(`lab-panel-${k}`);
+                const btn = document.getElementById(`tab-btn-${k}`);
+                if (k === tabKey) {
+                    panel.classList.remove('hidden');
+                    btn.className = "lab-tab-btn px-4 py-3 rounded-xl bg-[#0E241B] text-[#34D399] font-bold border-2 border-[#0E241B] shadow-[3px_3px_0px_#1B6B4A] transition flex items-center gap-2";
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = "lab-tab-btn px-4 py-3 rounded-xl bg-white text-[#0E241B] font-semibold border-2 border-[#0E241B] hover:bg-[#DFEEE7] transition flex items-center gap-2";
+                }
+            });
+        }
+
+        /* =============================================================
+           4. CANLI İSTEMCİ -> DNS -> SUNUCU PAKET SİMÜLATÖRÜ
+        ============================================================== */
+        const topoNodeSpecs = {
+            client: {
+                title: "İstemci Tarayıcı (192.168.10.45)",
+                layer: "OSI Katmanı: L7 Uygulama & L4 İletim (TCP)",
+                desc: "Kullanıcının girdiği alan adını DNS sunucusundan sorgular ve çözümlenen IP adresine TLS 1.3 şifreli HTTP GET isteği gönderir."
+            },
+            dns: {
+                title: "DNS Çözümleyici Sunucu (8.8.8.8)",
+                layer: "OSI Katmanı: L7 Uygulama • UDP/TCP Port 53",
+                desc: "İnsan tarafından okunabilen alan adlarını (omerdavutoglu.github.io) yönlendiricilerin anlayacağı IPv4 adresine (185.199.108.153) A Kaydı ile çevirir."
+            },
+            server: {
+                title: "GitHub Pages Web Sunucusu (185.199.108.153)",
+                layer: "OSI Katmanı: L7 Uygulama • HTTPS Port 443",
+                desc: "Statik HTML/CSS/JS dosyalarını barındıran (hosting) sunucudur. İsteği doğrular ve TLS üzerinden HTTP 200 OK yanıtıyla index.html içeriğini döndürür."
+            }
+        };
+
+        function selectTopoNode(key) {
+            const item = topoNodeSpecs[key];
+            document.getElementById('topo-inspector').innerHTML = `
+                <p class="font-display font-bold">${item.title}</p>
+                <p class="font-mono text-xs text-[#1B6B4A]">${item.layer}</p>
+                <p class="text-xs text-forest-soft leading-relaxed">${item.desc}</p>
+            `;
+        }
+
+        let isSimulating = false;
+        function runHttpsSimulation() {
+            if (isSimulating) return;
+            isSimulating = true;
+
+            const btn = document.getElementById('dispatch-packet-btn');
+            const status = document.getElementById('trace-status');
+            const logList = document.getElementById('trace-log-list');
+            const pkt = document.getElementById('data-packet');
+
+            const nClient = document.getElementById('topo-client');
+            const nDns = document.getElementById('topo-dns');
+            const nServer = document.getElementById('topo-server');
+
+            btn.disabled = true;
+            status.textContent = "PAKET İLETİLİYOR...";
+            status.className = "text-[#C86D2D] font-semibold";
+            logList.innerHTML = "";
+
+            [nClient, nDns, nServer].forEach(el => el.classList.remove('node-active', 'node-verified'));
+
+            const pushTrace = (ts, text, cls = "text-[#E6ECE3]") => {
+                const row = document.createElement('div');
+                row.className = cls;
+                row.textContent = `[${ts}] ${text}`;
+                logList.appendChild(row);
+                logList.scrollTop = logList.scrollHeight;
+            };
+
+            // Adım 1: İstemci -> DNS Sorgusu (UDP 53)
+            nClient.classList.add('node-active');
+            pkt.classList.remove('hidden');
+            pkt.textContent = "DNS UDP/53";
+            pkt.style.backgroundColor = "#C86D2D";
+            pkt.style.left = "17%";
+            pushTrace("00:00.01", "CLIENT (192.168.10.45) -> DNS Sorgusu (UDP/53): omerithh.github.io A kaydı soruluyor...", "text-amber-300");
+
+            setTimeout(() => {
+                pkt.style.left = "50%";
+                nClient.classList.remove('node-active');
+                nDns.classList.add('node-active');
+                selectTopoNode('dns');
+                pushTrace("00:00.11", "DNS (8.8.8.8) -> A Kaydı Yanıtı: 185.199.108.153 istemciye iletildi.", "text-[#34D399]");
+            }, 800);
+
+            // Adım 2: İstemci -> Web Sunucusu TCP 443 TLS Handshake
+            setTimeout(() => {
+                pkt.textContent = "TLS 1.3";
+                pkt.style.left = "17%";
+                nDns.classList.remove('node-active');
+                nClient.classList.add('node-active');
+                pushTrace("00:00.24", "CLIENT -> TCP 3-Way Handshake + TLS 1.3 El Sıkışması (TCP/443) başlatıldı...", "text-sky-300");
+            }, 1650);
+
+            setTimeout(() => {
+                pkt.textContent = "HTTPS GET";
+                pkt.style.left = "83%";
+                nClient.classList.remove('node-active');
+                nServer.classList.add('node-active');
+                selectTopoNode('server');
+                pushTrace("00:00.39", "SERVER (185.199.108.153) -> GET /index.html doğrulandı. HTTP 200 OK hazırlanıyor...", "text-amber-300");
+            }, 2500);
+
+            // Adım 3: Sunucu -> İstemci HTTP 200 OK
+            setTimeout(() => {
+                pkt.textContent = "200 OK";
+                pkt.style.backgroundColor = "#1B6B4A";
+                pkt.style.left = "17%";
+                nServer.classList.remove('node-active');
+                nServer.classList.add('node-verified');
+                nClient.classList.add('node-verified');
+                selectTopoNode('client');
+                pushTrace("00:00.56", "CLIENT <- HTTP 200 OK (TLS 1.3 Şifreli): Portfolyo arayüzü başarıyla yüklendi!", "text-[#34D399] font-semibold");
+            }, 3350);
+
+            setTimeout(() => {
+                pkt.classList.add('hidden');
+                status.textContent = "200 OK TAMAMLANDI";
+                status.className = "text-[#34D399] font-semibold";
+                btn.disabled = false;
+                isSimulating = false;
+            }, 4150);
+        }
+
+        /* =============================================================
+           5. İNTERAKTİF AĞ CLI TERMİNALİ (omer@forest-net:~$)
+        ============================================================== */
+        const termForm = document.getElementById('terminal-form');
+        const termInput = document.getElementById('terminal-input');
+        const termScreen = document.getElementById('terminal-screen');
+
+        const shellOutputs = {
+            help: `Kullanılabilir Ağ Teşhis Komutları:
+  • ping [hedef]      -> Hedef sunucuya ICMP yankı paketleri gönderir
+  • nslookup [alan]   -> DNS A kaydı çözümlemesini sorgular
+  • tracert           -> Hedef sunucuya kadar izlenen yönlendirici atlamalarını listeler
+  • ipconfig          -> Yerel ağ bağdaştırıcısı IPv4, Subnet ve Gateway bilgilerini gösterir
+  • arp -a            -> Yerel ağdaki IP - MAC adresi eşleşme tablosunu listeler
+  • clear             -> Konsol ekranını temizler`,
+            ipconfig: `Ethernet adapter NIC-ForestLab01:
+   Connection-specific DNS Suffix  . : dogus.edu.tr
+   IPv4 Address. . . . . . . . . . . : 192.168.10.45
+   Subnet Mask . . . . . . . . . . . : 255.255.255.192 (/26)
+   Default Gateway . . . . . . . . . : 192.168.10.1
+   DNS Servers . . . . . . . . . . . : 8.8.8.8, 1.1.1.1`,
+            tracert: `Tracing route to omerithh.github.io [185.199.108.153] over 30 hops:
+  1     1 ms     1 ms     1 ms  gateway.dogus.lab [192.168.10.1]
+  2     5 ms     6 ms     5 ms  isp-core-ist.net [10.240.12.1]
+  3    12 ms    11 ms    12 ms  cdn-edge.github.io [185.199.108.153]
+Trace complete.`,
+            "arp -a": `Interface: 192.168.10.45 --- 0x4
+  Internet Address      Physical Address      Type
+  192.168.10.1          00-1A-2B-3C-4D-01     dynamic (Default Gateway)
+  192.168.10.10         00-50-56-89-AA-10     dynamic (WinServer-AD01)
+  192.168.10.63         ff-ff-ff-ff-ff-ff     static  (Subnet Broadcast)`
+        };
+
+        function printShell(text, cls = "text-[#E6ECE3]") {
+            const pre = document.createElement('pre');
+            pre.className = `whitespace-pre-wrap font-mono text-xs ${cls}`;
+            pre.textContent = text;
+            termScreen.appendChild(pre);
+            termScreen.scrollTop = termScreen.scrollHeight;
+        }
+
+        function runShellCmd(raw) {
+            const cmd = raw.trim();
+            if (!cmd) return;
+
+            printShell(`omer@forest-net:~$ ${cmd}`, "text-[#34D399] font-semibold");
+            const lower = cmd.toLowerCase();
+
+            if (lower === 'clear') {
+                termScreen.innerHTML = '';
+                return;
+            }
+            if (lower === 'help') {
+                printShell(shellOutputs.help, "text-amber-300");
+            } else if (lower === 'ipconfig' || lower === 'ifconfig') {
+                printShell(shellOutputs.ipconfig);
+            } else if (lower === 'tracert' || lower.startsWith('tracert ') || lower.startsWith('traceroute')) {
+                printShell(shellOutputs.tracert);
+            } else if (lower === 'arp -a' || lower === 'arp') {
+                printShell(shellOutputs["arp -a"]);
+            } else if (lower === 'ping' || lower.startsWith('ping ')) {
+                const target = cmd.split(' ')[1] || 'omerithh.github.io';
+                printShell(`Pinging ${target} [185.199.108.153] with 32 bytes of data:
+Reply from 185.199.108.153: bytes=32 time=11ms TTL=57
+Reply from 185.199.108.153: bytes=32 time=12ms TTL=57
+Reply from 185.199.108.153: bytes=32 time=11ms TTL=57
+Packets: Sent = 3, Received = 3, Lost = 0 (0% loss)`);
+            } else if (lower === 'nslookup' || lower.startsWith('nslookup ')) {
+                const host = cmd.split(' ')[1] || 'omerithh.github.io';
+                printShell(`Server:  dns.google
+Address:  8.8.8.8
+
+Non-authoritative answer:
+Name:    ${host}
+Addresses:  185.199.108.153, 185.199.109.153`);
+            } else {
+                printShell(`'${cmd}' komutu tanınmadı. Geçerli komutlar için 'help' yazın.`, "text-[#C86D2D]");
+            }
+        }
+
+        function triggerPresetCmd(c) {
+            runShellCmd(c);
+        }
+
+        termForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            runShellCmd(termInput.value);
+            termInput.value = '';
+        });
+
+        /* =============================================================
+           7. PROJE KATEGORİ FİLTRELEME
+        ============================================================== */
+        const projFilterBtns = document.querySelectorAll('.proj-filter-btn');
+        const projItems = document.querySelectorAll('.proj-item');
+
+        projFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                projFilterBtns.forEach(b => {
+                    b.classList.remove('bg-[#0E241B]', 'text-[#34D399]', 'font-semibold');
+                    b.classList.add('bg-white', 'text-[#0E241B]');
+                });
+                btn.classList.remove('bg-white', 'text-[#0E241B]');
+                btn.classList.add('bg-[#0E241B]', 'text-[#34D399]', 'font-semibold');
+
+                const selectedCat = btn.getAttribute('data-cat');
+                projItems.forEach(card => {
+                    if (selectedCat === 'all' || card.getAttribute('data-cat') === selectedCat) {
+                        card.style.display = 'flex';
+                        card.classList.add('is-visible');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        /* =============================================================
+           8. KART 3D TILT, ZÜMRÜT SPOTLIGHT VE KADEMELİ SCROLL-REVEAL
+        ============================================================== */
+        document.querySelectorAll('.forest-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -2.2;
+                const rotateY = ((x - centerX) / centerX) * 2.2;
+                card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate(-2px, -2px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            let staggerIdx = 0;
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    setTimeout(() => {
+                        target.classList.add('is-visible');
+                    }, staggerIdx * 95);
+                    staggerIdx++;
+                    revealObserver.unobserve(target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-card').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        /* =============================================================
+           9. E-POSTA KOPYALAMA VE İLETİŞİM FORMU
+        ============================================================== */
+        function numToIpv4(num) {
+            return [
+                (num >>> 24) & 255,
+                (num >>> 16) & 255,
+                (num >>> 8) & 255,
+                num & 255
+            ].join('.');
+        }
+
+        function computeIpv4Subnet() {
+            const ipVal = document.getElementById('calc-ip').value.trim();
+            const cidr = parseInt(document.getElementById('calc-cidr').value, 10);
+            const errEl = document.getElementById('calc-error');
+
+            const octets = ipVal.split('.');
+            const valid = octets.length === 4 && octets.every(o => /^\d+$/.test(o) && Number(o) >= 0 && Number(o) <= 255);
+
+            if (!valid) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            const ipInt = ((Number(octets[0]) << 24) | (Number(octets[1]) << 16) | (Number(octets[2]) << 8) | Number(octets[3])) >>> 0;
+            const maskInt = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
+            const wildcardInt = (~maskInt) >>> 0;
+            const netInt = (ipInt & maskInt) >>> 0;
+            const bcastInt = (netInt | wildcardInt) >>> 0;
+
+            const total = Math.pow(2, 32 - cidr);
+            const usable = cidr >= 31 ? 0 : total - 2;
+            const firstInt = cidr >= 31 ? netInt : (netInt + 1) >>> 0;
+            const lastInt = cidr >= 31 ? bcastInt : (bcastInt - 1) >>> 0;
+
+            document.getElementById('out-mask').textContent = numToIpv4(maskInt);
+            document.getElementById('out-wildcard').textContent = numToIpv4(wildcardInt);
+            document.getElementById('out-net').textContent = `${numToIpv4(netInt)}/${cidr}`;
+            document.getElementById('out-bcast').textContent = numToIpv4(bcastInt);
+            document.getElementById('out-first').textContent = numToIpv4(firstInt);
+            document.getElementById('out-last').textContent = numToIpv4(lastInt);
+            document.getElementById('out-hosts').textContent = `${usable.toLocaleString('tr-TR')} Kullanılabilir Host`;
+        }
+
+        document.getElementById('calc-ip').addEventListener('input', computeIpv4Subnet);
+        document.getElementById('calc-cidr').addEventListener('change', computeIpv4Subnet);
+
+        /* =============================================================
+           10. E-POSTA KOPYALAMA VE İLETİŞİM FORMU
+        ============================================================== */
+        function copySafeEmail() {
+            const email = document.getElementById('safe-email').textContent;
+            const temp = document.createElement('input');
+            temp.value = email;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const toast = document.getElementById('email-copied-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        document.getElementById('portfolio-contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const sender = document.getElementById('msg-name').value.trim();
+            const box = document.getElementById('contact-feedback-box');
+            box.textContent = `✓ Teşekkürler ${sender}, mesajınız önizleme formundan başarıyla iletildi.`;
+            box.classList.remove('hidden');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
